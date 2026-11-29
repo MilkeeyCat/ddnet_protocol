@@ -97,6 +97,8 @@ typedef union {
 /// To access the item struct check the @ref DDProtoSnapItem.kind and access the
 /// @ref DDProtoSnapItem.item union accordingly.
 typedef struct {
+	int32_t type_id;
+	int32_t id;
 	DDProtoSnapItemKind kind;
 	DDProtoGenericSnapItem item;
 } DDProtoSnapItem;

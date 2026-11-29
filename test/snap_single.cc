@@ -90,10 +90,10 @@ TEST(SnapSinglePacket, FirstFullSnap) {
 
 	DDProtoSnapItem *item = &snap.items.data[0];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_GAME_INFO);
+	ASSERT_EQ(item->type_id, 6);
+	EXPECT_EQ(item->id, 0);
 
 	DDProtoObjGameInfo *game_info = &item->item.game_info;
-	ASSERT_EQ(game_info->type_id, 6);
-	EXPECT_EQ(game_info->id, 0);
 	EXPECT_EQ(game_info->game_flags, 0);
 	EXPECT_EQ(game_info->game_state_flags, 0);
 	EXPECT_EQ(game_info->round_start_tick, 0);
@@ -105,9 +105,9 @@ TEST(SnapSinglePacket, FirstFullSnap) {
 
 	item = &snap.items.data[1];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_UNKNOWN);
+	ASSERT_EQ(item->type_id, 0);
+	EXPECT_EQ(item->id, 32767);
 	DDProtoObjUnknown *unknown = &item->item.unknown;
-	ASSERT_EQ(unknown->type_id, 0);
-	EXPECT_EQ(unknown->id, 32767);
 	ASSERT_EQ(unknown->size, 4);
 	EXPECT_EQ(unknown->data_len, 20);
 	DDProtoUnpacker unpacker = {};
@@ -138,9 +138,9 @@ TEST(SnapSinglePacket, FirstFullSnap) {
 
 	item = &snap.items.data[5];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_CLIENT_INFO);
+	ASSERT_EQ(item->type_id, 11);
+	EXPECT_EQ(item->id, 0);
 	DDProtoObjClientInfo *client_info = &item->item.client_info;
-	ASSERT_EQ(client_info->type_id, 11);
-	EXPECT_EQ(client_info->id, 0);
 	EXPECT_STREQ(client_info->name, "nameless tee");
 	EXPECT_STREQ(client_info->clan, "");
 	EXPECT_EQ(client_info->country, -1);
@@ -151,9 +151,9 @@ TEST(SnapSinglePacket, FirstFullSnap) {
 
 	item = &snap.items.data[6];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_PLAYER_INFO);
+	ASSERT_EQ(item->type_id, 10);
+	ASSERT_EQ(item->id, 0);
 	DDProtoObjPlayerInfo *player_info = &item->item.player_info;
-	ASSERT_EQ(player_info->type_id, 10);
-	ASSERT_EQ(player_info->id, 0);
 	ASSERT_EQ(player_info->client_id, 0);
 	ASSERT_EQ(player_info->score, -9999);
 	ASSERT_EQ(player_info->latency, 0);
@@ -172,9 +172,9 @@ TEST(SnapSinglePacket, FirstFullSnap) {
 
 	item = &snap.items.data[11];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_CHARACTER);
+	ASSERT_EQ(item->type_id, 9);
+	EXPECT_EQ(item->id, 0);
 	DDProtoObjCharacter *character = &item->item.character;
-	ASSERT_EQ(character->type_id, 9);
-	EXPECT_EQ(character->id, 0);
 	EXPECT_EQ(character->core.tick, 1420);
 	EXPECT_EQ(character->core.x, 336);
 	EXPECT_EQ(character->core.y, 2225);
@@ -200,9 +200,9 @@ TEST(SnapSinglePacket, FirstFullSnap) {
 
 	item = &snap.items.data[12];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_UNKNOWN);
+	ASSERT_EQ(item->type_id, 0);
+	EXPECT_EQ(item->id, 32763);
 	unknown = &item->item.unknown;
-	ASSERT_EQ(unknown->type_id, 0);
-	EXPECT_EQ(unknown->id, 32763);
 	ASSERT_EQ(unknown->size, 4);
 	unpacker = {};
 	ddproto_unpacker_init(&unpacker, unknown->data, unknown->data_len);
@@ -223,9 +223,9 @@ TEST(SnapSinglePacket, FirstFullSnap) {
 
 	item = &snap.items.data[13];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_UNKNOWN);
+	ASSERT_EQ(item->type_id, 32763);
+	EXPECT_EQ(item->id, 0);
 	unknown = &item->item.unknown;
-	ASSERT_EQ(unknown->type_id, 32763);
-	EXPECT_EQ(unknown->id, 0);
 	ASSERT_EQ(unknown->size, 11);
 	EXPECT_EQ(unknown->data_len, 13);
 	unpacker = {};

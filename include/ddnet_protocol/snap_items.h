@@ -246,12 +246,6 @@ typedef struct {
 	int32_t y;
 } DDProtoObjSpectatorInfo;
 
-/// Meta event. Never actually sent over the network.
-typedef struct {
-	int32_t x;
-	int32_t y;
-} DDProtoEventCommon;
-
 /// Grenade explosion animation.
 typedef struct {
 	int32_t x;

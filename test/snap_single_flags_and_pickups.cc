@@ -117,9 +117,9 @@ TEST(SnapSinglePacket, SnapWithFlagsAndPickups) {
 
 	item = &snap.items.data[6];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_GAME_INFO);
+	ASSERT_EQ(item->type_id, 6);
+	EXPECT_EQ(item->id, 0);
 	DDProtoObjGameInfo *game_info = &item->item.game_info;
-	ASSERT_EQ(game_info->type_id, 6);
-	EXPECT_EQ(game_info->id, 0);
 	EXPECT_EQ(game_info->game_flags, DDPROTO_GAMEFLAG_FLAGS);
 	EXPECT_EQ(game_info->game_state_flags, 0);
 	EXPECT_EQ(game_info->round_start_tick, 0);
@@ -136,8 +136,8 @@ TEST(SnapSinglePacket, SnapWithFlagsAndPickups) {
 
 	item = &snap.items.data[9];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_GAME_DATA);
+	ASSERT_EQ(item->type_id, 7);
 	DDProtoObjGameData *game_data = &item->item.game_data;
-	ASSERT_EQ(game_data->type_id, 7);
 	ASSERT_EQ(game_data->teamscore_red, 0);
 	ASSERT_EQ(game_data->teamscore_blue, 0);
 	ASSERT_EQ(game_data->flag_carrier_red, DDPROTO_FLAG_ATSTAND);
@@ -145,9 +145,9 @@ TEST(SnapSinglePacket, SnapWithFlagsAndPickups) {
 
 	item = &snap.items.data[10];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_CLIENT_INFO);
+	ASSERT_EQ(item->type_id, 11);
+	EXPECT_EQ(item->id, 0);
 	DDProtoObjClientInfo *client_info = &item->item.client_info;
-	ASSERT_EQ(client_info->type_id, 11);
-	EXPECT_EQ(client_info->id, 0);
 	EXPECT_STREQ(client_info->name, "client.c");
 	EXPECT_STREQ(client_info->clan, "");
 	EXPECT_EQ(client_info->country, 0);
@@ -158,9 +158,9 @@ TEST(SnapSinglePacket, SnapWithFlagsAndPickups) {
 
 	item = &snap.items.data[11];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_PLAYER_INFO);
+	ASSERT_EQ(item->type_id, 10);
+	ASSERT_EQ(item->id, 0);
 	DDProtoObjPlayerInfo *player_info = &item->item.player_info;
-	ASSERT_EQ(player_info->type_id, 10);
-	ASSERT_EQ(player_info->id, 0);
 	ASSERT_EQ(player_info->client_id, 0);
 	ASSERT_EQ(player_info->score, -9999);
 	ASSERT_EQ(player_info->latency, 0);
@@ -174,9 +174,9 @@ TEST(SnapSinglePacket, SnapWithFlagsAndPickups) {
 
 	item = &snap.items.data[15];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_CLIENT_INFO);
+	ASSERT_EQ(item->type_id, 11);
+	EXPECT_EQ(item->id, 15);
 	client_info = &item->item.client_info;
-	ASSERT_EQ(client_info->type_id, 11);
-	EXPECT_EQ(client_info->id, 15);
 	EXPECT_STREQ(client_info->name, " "); // TODO: this looks wrong? Is that a delta value?
 	EXPECT_STREQ(client_info->clan, "");
 	EXPECT_EQ(client_info->country, 0);
@@ -187,9 +187,9 @@ TEST(SnapSinglePacket, SnapWithFlagsAndPickups) {
 
 	item = &snap.items.data[16];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_CHARACTER);
+	ASSERT_EQ(item->type_id, 9);
+	EXPECT_EQ(item->id, 0);
 	DDProtoObjCharacter *character = &item->item.character;
-	ASSERT_EQ(character->type_id, 9);
-	EXPECT_EQ(character->id, 0);
 	EXPECT_EQ(character->core.tick, 7985);
 	EXPECT_EQ(character->core.x, 1776);
 	EXPECT_EQ(character->core.y, 1041);
@@ -218,8 +218,8 @@ TEST(SnapSinglePacket, SnapWithFlagsAndPickups) {
 
 	item = &snap.items.data[18];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_LASER);
+	ASSERT_EQ(item->type_id, 3);
 	DDProtoObjLaser *laser = &item->item.laser;
-	ASSERT_EQ(laser->type_id, 3);
 	EXPECT_EQ(laser->x, 1360);
 	EXPECT_EQ(laser->y, 688);
 	EXPECT_EQ(laser->from_x, 1168);
@@ -228,8 +228,8 @@ TEST(SnapSinglePacket, SnapWithFlagsAndPickups) {
 
 	item = &snap.items.data[19];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_LASER);
+	ASSERT_EQ(item->type_id, 3);
 	laser = &item->item.laser;
-	ASSERT_EQ(laser->type_id, 3);
 	EXPECT_EQ(laser->x, 1200);
 	EXPECT_EQ(laser->y, 688);
 	EXPECT_EQ(laser->from_x, 1392);
@@ -238,8 +238,8 @@ TEST(SnapSinglePacket, SnapWithFlagsAndPickups) {
 
 	item = &snap.items.data[20];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_PICKUP);
+	ASSERT_EQ(item->type_id, 4);
 	DDProtoObjPickup *pickup = &item->item.pickup;
-	ASSERT_EQ(pickup->type_id, 4);
 	EXPECT_EQ(pickup->x, 2896);
 	EXPECT_EQ(pickup->y, 1008);
 	EXPECT_EQ(pickup->type, 0);
@@ -247,8 +247,8 @@ TEST(SnapSinglePacket, SnapWithFlagsAndPickups) {
 
 	item = &snap.items.data[21];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_PICKUP);
+	ASSERT_EQ(item->type_id, 4);
 	pickup = &item->item.pickup;
-	ASSERT_EQ(pickup->type_id, 4);
 	EXPECT_EQ(pickup->x, 2768);
 	EXPECT_EQ(pickup->y, 1008);
 	EXPECT_EQ(pickup->type, DDPROTO_POWERUP_WEAPON);
@@ -256,8 +256,8 @@ TEST(SnapSinglePacket, SnapWithFlagsAndPickups) {
 
 	item = &snap.items.data[22];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_PICKUP);
+	ASSERT_EQ(item->type_id, 4);
 	pickup = &item->item.pickup;
-	ASSERT_EQ(pickup->type_id, 4);
 	EXPECT_EQ(pickup->x, 2704);
 	EXPECT_EQ(pickup->y, 1008);
 	EXPECT_EQ(pickup->type, DDPROTO_POWERUP_WEAPON);
@@ -265,8 +265,8 @@ TEST(SnapSinglePacket, SnapWithFlagsAndPickups) {
 
 	item = &snap.items.data[23];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_PICKUP);
+	ASSERT_EQ(item->type_id, 4);
 	pickup = &item->item.pickup;
-	ASSERT_EQ(pickup->type_id, 4);
 	EXPECT_EQ(pickup->x, 2640);
 	EXPECT_EQ(pickup->y, 1008);
 	EXPECT_EQ(pickup->type, DDPROTO_POWERUP_WEAPON);
@@ -274,8 +274,8 @@ TEST(SnapSinglePacket, SnapWithFlagsAndPickups) {
 
 	item = &snap.items.data[24];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_PICKUP);
+	ASSERT_EQ(item->type_id, 4);
 	pickup = &item->item.pickup;
-	ASSERT_EQ(pickup->type_id, 4);
 	EXPECT_EQ(pickup->x, 2576);
 	EXPECT_EQ(pickup->y, 1008);
 	EXPECT_EQ(pickup->type, 0);
@@ -283,8 +283,8 @@ TEST(SnapSinglePacket, SnapWithFlagsAndPickups) {
 
 	item = &snap.items.data[25];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_PICKUP);
+	ASSERT_EQ(item->type_id, 4);
 	pickup = &item->item.pickup;
-	ASSERT_EQ(pickup->type_id, 4);
 	EXPECT_EQ(pickup->x, 2544);
 	EXPECT_EQ(pickup->y, 1008);
 	EXPECT_EQ(pickup->type, DDPROTO_POWERUP_ARMOR);

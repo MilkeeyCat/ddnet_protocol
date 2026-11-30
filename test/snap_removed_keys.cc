@@ -56,9 +56,9 @@ TEST(SnapSinglePacket, DeltaWithRemovedKeys) {
 
 	DDProtoSnapItem *item = &snap.items.data[0];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_PLAYER_INFO);
+	ASSERT_EQ(item->type_id, 10);
+	EXPECT_EQ(item->id, 0);
 	DDProtoObjPlayerInfo *player_info = &item->item.player_info;
-	ASSERT_EQ(player_info->type_id, 10);
-	EXPECT_EQ(player_info->id, 0);
 	EXPECT_EQ(player_info->local, 0);
 	EXPECT_EQ(player_info->client_id, 0);
 	EXPECT_EQ(player_info->score, 0);
@@ -68,9 +68,9 @@ TEST(SnapSinglePacket, DeltaWithRemovedKeys) {
 	// added to the previous snap data to get the real values
 	item = &snap.items.data[1];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_CHARACTER);
+	ASSERT_EQ(item->type_id, 9);
+	EXPECT_EQ(item->id, 0);
 	DDProtoObjCharacter *character = &item->item.character;
-	ASSERT_EQ(character->type_id, 9);
-	EXPECT_EQ(character->id, 0);
 	EXPECT_EQ(character->core.tick, 24);
 	EXPECT_EQ(character->core.x, 0);
 	EXPECT_EQ(character->core.y, 0);
@@ -96,9 +96,9 @@ TEST(SnapSinglePacket, DeltaWithRemovedKeys) {
 
 	item = &snap.items.data[2];
 	ASSERT_EQ(item->kind, DDPROTO_ITEM_KIND_UNKNOWN);
+	ASSERT_EQ(item->type_id, 32763);
+	EXPECT_EQ(item->id, 0);
 	DDProtoObjUnknown *unknown = &item->item.unknown;
-	ASSERT_EQ(unknown->type_id, 32763);
-	EXPECT_EQ(unknown->id, 0);
 	ASSERT_EQ(unknown->size, 11);
 	ASSERT_EQ(unknown->data_len, 11);
 	DDProtoUnpacker unpacker = {};

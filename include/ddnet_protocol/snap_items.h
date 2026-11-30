@@ -68,11 +68,7 @@ typedef enum {
 } DDProtoSpec;
 
 /// Holds the raw data of a snap item unknown to the ddnet_protocol library.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	/// The size is also sent over the network. The is the amount of packed
 	/// integers in the @ref DDProtoObjUnknown.data field.
 	///
@@ -88,11 +84,7 @@ typedef struct
 } DDProtoObjUnknown;
 
 /// Flying weapon bullet.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	int32_t x;
 	int32_t y;
 	int32_t vel_x;
@@ -102,11 +94,7 @@ typedef struct
 } DDProtoObjProjectile;
 
 /// A blue laser ray shot by the rifle weapon.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	int32_t x;
 	int32_t y;
 	int32_t from_x;
@@ -115,15 +103,11 @@ typedef struct
 } DDProtoObjLaser;
 
 /// A pickup is a collectable weapon, armor or shield in the world.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	int32_t x;
 	int32_t y;
 	/// @note Don't confuse this with the generic snap item field @ref
-	/// DDProtoObjPickup.type_id. The @ref DDProtoObjPickup.type is pickup
+	/// DDProtoSnapItem.type_id. The @ref DDProtoObjPickup.type is pickup
 	/// specific and determines if it is a weapon, ninja, health or armor.
 	DDProtoPowerup type;
 	/// This field should only be used if @ref DDProtoObjPickup.type is set to
@@ -133,11 +117,7 @@ typedef struct
 } DDProtoObjPickup;
 
 /// This represents a flag from the capture the flag mode.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	int32_t x;
 	int32_t y;
 	/// The flag will be red if set to @ref DDPROTO_TEAM_RED. \n
@@ -148,11 +128,7 @@ typedef struct
 
 /// Info about the current game state and score. This object should only exist
 /// once per snapshot.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	DDProtoGameFlag game_flags;
 	DDProtoGameStateFlag game_state_flags;
 	int32_t round_start_tick;
@@ -169,11 +145,7 @@ typedef struct
 /// @ref DDProtoObjGameInfo.game_flags are set.
 ///
 /// It contains flag and team score data which is not used by all modes.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	/// The current score of the red team. Will be displayed in the scoreboard.
 	/// Needs the @ref DDProtoObjGameInfo.game_flags set to @ref
 	/// DDPROTO_GAMEFLAG_TEAMS to work properly.
@@ -201,11 +173,7 @@ typedef struct
 
 /// This is never sent over the network on its own. It is always used as a field
 /// in the @ref DDProtoObjCharacter object.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	int32_t tick;
 	int32_t x;
 	int32_t y;
@@ -224,11 +192,7 @@ typedef struct
 } DDProtoObjCharacterCore;
 
 /// Represents a tee in the world. Its position and other state.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	DDProtoObjCharacterCore core;
 	int32_t player_flags;
 	int32_t health;
@@ -240,11 +204,7 @@ typedef struct
 } DDProtoObjCharacter;
 
 /// Score, team and latency.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	/// This is set to true if this player is the same player as the snapshot
 	/// receiver. So the client can use this snap item to figure out its own
 	/// client id.
@@ -266,11 +226,7 @@ typedef struct
 } DDProtoObjPlayerInfo;
 
 /// Skin, name, clan and country info.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	char name[DDPROTO_MAX_SKIN_LENGTH];
 	char clan[DDPROTO_MAX_CLAN_LENGTH];
 	int32_t country;
@@ -282,11 +238,7 @@ typedef struct
 
 /// Only sent to spectators if the server forces the camera position. It's
 /// either set to the x/y position or following a client id.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	/// Can be the client id of a player that the camera should follow. Or one
 	/// of the magic values in the @ref DDProtoSpec enum.
 	DDProtoSpec spectator_id;
@@ -294,42 +246,20 @@ typedef struct
 	int32_t y;
 } DDProtoObjSpectatorInfo;
 
-/// Meta event. Never actually sent over the network.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
-	int32_t x;
-	int32_t y;
-} DDProtoEventCommon;
-
 /// Grenade explosion animation.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	int32_t x;
 	int32_t y;
 } DDProtoEventExplosion;
 
 /// Purple steam spawn animation.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	int32_t x;
 	int32_t y;
 } DDProtoEventSpawn;
 
 /// Hammer hit animation that looks like a white splash.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	int32_t x;
 	int32_t y;
 } DDProtoEventHammerHit;
@@ -337,11 +267,7 @@ typedef struct
 /// Bursting tee animation. The color of the particles depends on the skin color
 /// of the tee that died. So one has to look into @ref
 /// DDProtoEventDeath.client_id and the stored skin info.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	int32_t x;
 	int32_t y;
 	/// Client id of the tee that died.
@@ -349,33 +275,21 @@ typedef struct
 } DDProtoEventDeath;
 
 /// Plays a sound.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	int32_t x;
 	int32_t y;
 	int32_t sound_id;
 } DDProtoEventSoundGlobal;
 
 /// Plays a sound.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	int32_t x;
 	int32_t y;
 	int32_t sound_id;
 } DDProtoEventSoundWorld;
 
 /// Displays rotating yellow damage indicator star.
-typedef struct
-{
-	int32_t type_id;
-	int32_t id;
-
+typedef struct {
 	int32_t x;
 	int32_t y;
 	int32_t angle;

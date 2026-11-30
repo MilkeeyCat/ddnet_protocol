@@ -15,17 +15,28 @@ static DDProtoError ddproto_unpack_int_array_as_str(DDProtoUnpacker *unpacker, s
 	return ddproto_ints_to_str(ints, num_ints, str, str_len);
 }
 
+typedef struct {
+	int32_t x;
+	int32_t y;
+} DDProtoEventCommon;
+
+_Static_assert(offsetof(DDProtoEventExplosion, y) == offsetof(DDProtoEventCommon, y), "Structs must have the same layout");
+
 DDProtoError ddproto_decode_snap_item(DDProtoUnpacker *unpacker, DDProtoSnapItem *item) {
 	int32_t type_id = ddproto_unpacker_get_int(unpacker);
-	item->item.unknown.type_id = type_id;
-	item->item.unknown.id = ddproto_unpacker_get_int(unpacker);
+	item->type_id = type_id;
+	item->id = ddproto_unpacker_get_int(unpacker);
 
 	DDProtoError err = DDPROTO_ERR_NONE;
 
 	// all events start with event common so x and y
-	if(type_id >= DDPROTO_ITEM_EVENT_COMMON && type_id <= DDPROTO_ITEM_DAMAGE_INDICATOR) {
-		item->item.common.x = ddproto_unpacker_get_int(unpacker);
-		item->item.common.y = ddproto_unpacker_get_int(unpacker);
+	if(type_id >= DDPROTO_ITEM_EXPLOSION && type_id <= DDPROTO_ITEM_DAMAGE_INDICATOR) {
+		DDProtoEventCommon common = {
+			.x = ddproto_unpacker_get_int(unpacker),
+			.y = ddproto_unpacker_get_int(unpacker),
+		};
+
+		memcpy(&item->item, &common, sizeof(common));
 	}
 
 	switch(type_id) {

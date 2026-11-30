@@ -50,10 +50,6 @@ typedef enum {
 	DDPROTO_ITEM_SPECTATOR_INFO = 12,
 
 	// events
-	/// This type id is unused. Event common is a meta event. That builds the
-	/// base of all events. Event common as is will never be placed alone in the
-	/// snapshot so type id 13 is unused.
-	DDPROTO_ITEM_EVENT_COMMON = 13,
 	DDPROTO_ITEM_EXPLOSION = 14,
 	DDPROTO_ITEM_SPAWN = 15,
 	DDPROTO_ITEM_HAMMER_HIT = 16,
@@ -83,8 +79,6 @@ typedef union {
 	DDProtoObjSpectatorInfo spectator_info;
 
 	// events
-	/// Meta event that is never sent as is.
-	DDProtoEventCommon common;
 	DDProtoEventExplosion explosion;
 	DDProtoEventSpawn spawn;
 	DDProtoEventHammerHit hammer_hit;
@@ -97,6 +91,8 @@ typedef union {
 /// To access the item struct check the @ref DDProtoSnapItem.kind and access the
 /// @ref DDProtoSnapItem.item union accordingly.
 typedef struct {
+	int32_t type_id;
+	int32_t id;
 	DDProtoSnapItemKind kind;
 	DDProtoGenericSnapItem item;
 } DDProtoSnapItem;

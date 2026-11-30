@@ -16,6 +16,7 @@ extern void *malloc(size_t size);
 extern void free(void *ptr);
 #elif CODE_SPACE == USER_SPACE
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>

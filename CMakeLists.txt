@@ -42,7 +42,7 @@ if(CMAKE_TESTING_ENABLED)
 
     FetchContent_Declare(
         googletest
-        URL https://github.com/google/googletest/archive/3d73dee972d0db344bda9b659836612aba6a3564.zip
+        URL https://github.com/nagibatorz/googletest/archive/a93cb2d60a0fcc765eabc51ea2ebcc374998511f.zip
     )
 
     # For Windows: Prevent overriding the parent project's compiler/linker settings

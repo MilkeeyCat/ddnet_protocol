@@ -20,7 +20,7 @@ typedef struct {
 	int32_t y;
 } DDProtoEventCommon;
 
-_Static_assert(offsetof(DDProtoEventExplosion, y) == offsetof(DDProtoEventCommon, y), "Structs must have the same layout");
+static_assert(offsetof(DDProtoEventExplosion, y) == offsetof(DDProtoEventCommon, y), "Structs must have the same layout");
 
 DDProtoError ddproto_decode_snap_item(DDProtoUnpacker *unpacker, DDProtoSnapItem *item) {
 	int32_t type_id = ddproto_unpacker_get_int(unpacker);
